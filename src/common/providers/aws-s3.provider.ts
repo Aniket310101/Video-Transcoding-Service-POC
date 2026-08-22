@@ -34,8 +34,8 @@ export default class AwsS3Provider implements IAwsS3Provider {
     try {
       AwsS3Provider.s3 = new S3Client({
         credentials: {
-          accessKeyId: process.env.AWS_ACCESS_KEY,
-          secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+          accessKeyId: 'AKIAIOSFODNN7EXAMPLE',
+          secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
         },
         region: process.env.S3_BUCKET_REGION,
       });

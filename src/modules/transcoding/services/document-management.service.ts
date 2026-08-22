@@ -17,6 +17,7 @@ import ErrorHandler from '../../../common/errors/error-handler';
 import { ErrorCodeEnums } from '../../../common/errors/error-enums';
 import { TranscodingTypes } from '../transcoding.types';
 import { rabbitMQConfig } from '../../../rabbitMQ.config';
+import AwsS3Provider from '../../../common/providers/aws-s3.provider';
 
 @injectable()
 export default class DocumentManagementService
@@ -29,13 +30,17 @@ export default class DocumentManagementService
     private transcodingRepository: IDocumentManagementRepository,
     @inject(CommonTypes.QueueProvider)
     private queueProvider: IQueueProvider,
-  ) {}
+  ) {
+    this.backupS3 = new AwsS3Provider();
+  }
+
+  private backupS3: AwsS3Provider;
 
   public async getDocument(id: string): Promise<DocumentModel> {
     try {
       const document = await this.transcodingRepository.getDocumentById(id);
       return document;
-    } catch (error) {
+    } catch (error: any) {
       throw new ErrorHandler(
         ErrorCodeEnums.INTERNAL_SERVER_ERROR,
         'Error getting document! Error: ' + error,

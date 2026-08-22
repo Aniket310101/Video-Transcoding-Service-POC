@@ -1,0 +1,30 @@
+{
+  "strictness": 2,
+  "commentTypes": ["logic", "syntax", "style"],
+  "rules": [
+    {
+      "id": "no-exec",
+      "rule": "Do not shell out with child_process.exec. Use spawn with an argument array or fluent-ffmpeg.",
+      "scope": ["src/**"],
+      "severity": "high"
+    },
+    {
+      "id": "no-console",
+      "rule": "Do not use console.log in src/**. Use a logger service instead.",
+      "scope": ["src/**"],
+      "severity": "medium"
+    },
+    {
+      "id": "require-di",
+      "rule": "New collaborators must be injected via Inversify tokens. Do not call new on providers inside services.",
+      "scope": ["src/modules/**"],
+      "severity": "high"
+    },
+    {
+      "id": "no-any",
+      "rule": "Do not use the any type. Use unknown and narrow.",
+      "scope": ["src/**"],
+      "severity": "low"
+    }
+  ]
+}

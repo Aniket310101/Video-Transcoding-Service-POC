@@ -7,6 +7,7 @@ import { IDocumentManagementService } from '../transcoding.interfaces';
 import { TranscodingTypes } from '../transcoding.types';
 import { inject } from 'inversify';
 import { Readable } from 'stream';
+import { exec } from 'child_process';
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024 * 1024; // 2GB
 

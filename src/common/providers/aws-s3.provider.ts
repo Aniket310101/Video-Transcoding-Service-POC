@@ -46,6 +46,7 @@ export default class AwsS3Provider implements IAwsS3Provider {
       );
     }
     console.log('Connected to AWS S3!');
+    console.log('using bucket', process.env.S3_BUCKET_NAME);
   }
 
   async initializeCloudfront() {

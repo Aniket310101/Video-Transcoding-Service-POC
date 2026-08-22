@@ -1,0 +1,11 @@
+{
+  "strictness": 2,
+  "rules": [
+    {
+      "id": "no-console",
+      "rule": "Do not use console.log in production code. Use a logger instead.",
+      "scope": ["src/**"],
+      "severity": "medium"
+    }
+  ]
+}

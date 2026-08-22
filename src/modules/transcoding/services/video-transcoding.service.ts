@@ -151,12 +151,14 @@ export default class VideoTranscodingService
       );
       console.log('Video processing completed for document:', docId);
     } catch (error: any) {
+      this.s3Provider.deleteFile(sourceFileKey);
       throw new ErrorHandler(
         ErrorCodeEnums.INTERNAL_SERVER_ERROR,
         `Error processing video. ${error.message}`,
       );
     } finally {
       this.cleanupFiles(directoryPath);
+      // Delete the original even when transcoding failed
       this.s3Provider.deleteFile(sourceFileKey);
       this.s3Provider.invalidateCloufrontCache(sourceFileKey);
     }

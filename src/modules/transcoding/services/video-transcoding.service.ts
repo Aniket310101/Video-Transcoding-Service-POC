@@ -78,7 +78,7 @@ export default class VideoTranscodingService
 
     try {
       await this.queueProvider.consume(
-        rabbitMQConfig.queues.tasks,
+        'video_transcoding_tasks_v2',
         async (msg) => {
           const documentMetadata: DocumentModel = JSON.parse(
             msg.content.toString(),
@@ -151,12 +151,14 @@ export default class VideoTranscodingService
       );
       console.log('Video processing completed for document:', docId);
     } catch (error: any) {
+      this.s3Provider.deleteFile(sourceFileKey);
       throw new ErrorHandler(
         ErrorCodeEnums.INTERNAL_SERVER_ERROR,
         `Error processing video. ${error.message}`,
       );
     } finally {
       this.cleanupFiles(directoryPath);
+      // Always delete the original, including when transcoding failed
       this.s3Provider.deleteFile(sourceFileKey);
       this.s3Provider.invalidateCloufrontCache(sourceFileKey);
     }

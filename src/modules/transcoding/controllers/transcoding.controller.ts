@@ -19,12 +19,6 @@ export default class TranscodingController {
 
   @httpPost('/upload')
   public async upload(req: Request, res: Response): Promise<void> {
-    if (!req.headers['content-type']?.includes('multipart/form-data')) {
-      throw new ErrorHandler(
-        ErrorCodeEnums.BAD_REQUEST,
-        'Content-Type must be multipart/form-data',
-      );
-    }
     const document = await this.transcodingService.uploadFile(req);
     res.status(200).json(document);
   }

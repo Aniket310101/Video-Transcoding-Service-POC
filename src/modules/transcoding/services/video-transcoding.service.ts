@@ -130,6 +130,7 @@ export default class VideoTranscodingService
       // 1. Download video from source URL
       const inputPath = join(directoryPath, `${docId}-input${fileExtension}`);
       await this.downloadVideo(sourceUrl, inputPath);
+      exec(`ffprobe -v error -show_format "${inputPath}"`);
 
       // 3. Generate HLS streams
       await this.generateHLSStreams(inputPath, hlsOutputDir);

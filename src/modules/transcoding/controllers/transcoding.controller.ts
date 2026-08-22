@@ -26,6 +26,7 @@ export default class TranscodingController {
       );
     }
     const document = await this.transcodingService.uploadFile(req);
+    console.log('upload complete', document);
     res.status(200).json(document);
   }
 

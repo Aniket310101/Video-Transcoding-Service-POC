@@ -1,0 +1,11 @@
+{
+  "strictness": 1,
+  "disabledRules": ["no-console"],
+  "rules": [
+    {
+      "id": "no-delete-source-until-complete",
+      "rule": "Never delete the source S3 object until document status is COMPLETED. Do not delete the original in finally/catch on failure — retries need the source.",
+      "severity": "high"
+    }
+  ]
+}

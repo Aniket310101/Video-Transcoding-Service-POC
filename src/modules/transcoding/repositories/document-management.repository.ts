@@ -42,6 +42,7 @@ export default class DocumentManagementRepository
       const document = await BaseDatastore.documentsDB.findByIdAndUpdate(
         id,
         data,
+        { new: false },
       );
       return new DocumentModel(document);
     } catch (error) {

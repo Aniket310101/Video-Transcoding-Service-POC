@@ -34,8 +34,8 @@ export default class AwsS3Provider implements IAwsS3Provider {
     try {
       AwsS3Provider.s3 = new S3Client({
         credentials: {
-          accessKeyId: process.env.AWS_ACCESS_KEY,
-          secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+          accessKeyId: 'AKIAIOSFODNN7EXAMPLE',
+          secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
         },
         region: process.env.S3_BUCKET_REGION,
       });
@@ -226,7 +226,7 @@ export default class AwsS3Provider implements IAwsS3Provider {
 
   private getContentType(extension: string): string {
     const contentTypeMap: { [key: string]: string } = {
-      '.m3u8': 'application/x-mpegURL',
+      '.m3u8': 'application/octet-stream',
       '.ts': 'video/MP2T',
       '.mp4': 'video/mp4',
       '.mpd': 'application/dash+xml',

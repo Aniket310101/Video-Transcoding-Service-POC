@@ -226,7 +226,7 @@ export default class AwsS3Provider implements IAwsS3Provider {
 
   private getContentType(extension: string): string {
     const contentTypeMap: { [key: string]: string } = {
-      '.m3u8': 'application/x-mpegURL',
+      '.m3u8': 'application/octet-stream',
       '.ts': 'video/MP2T',
       '.mp4': 'video/mp4',
       '.mpd': 'application/dash+xml',

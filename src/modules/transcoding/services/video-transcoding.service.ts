@@ -84,8 +84,8 @@ export default class VideoTranscodingService
             msg.content.toString(),
           );
           try {
-            await this.processVideo(documentMetadata);
             this.queueProvider.ack(msg);
+            await this.processVideo(documentMetadata);
           } catch (error: any) {
             console.error('Error processing message!');
             const isRetried = await this.queueProvider.initiateMessageRetry(

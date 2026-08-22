@@ -97,28 +97,6 @@ export default class DocumentManagementService
             fileInfo: FileInfo,
           ) => {
             try {
-              // Validate file type
-              if (
-                fileInfo.mimeType !== 'video/mp4' &&
-                fileInfo.mimeType !== 'video/mpeg' &&
-                fileInfo.mimeType !== 'video/quicktime' && // .mov
-                fileInfo.mimeType !== 'video/x-msvideo' && // .avi
-                fileInfo.mimeType !== 'video/x-matroska' && // .mkv
-                fileInfo.mimeType !== 'video/webm' && // .webm
-                fileInfo.mimeType !== 'video/x-flv' && // .flv
-                fileInfo.mimeType !== 'video/3gpp' && // .3gp
-                fileInfo.mimeType !== 'video/x-ms-wmv' // .wmv
-              ) {
-                fileStream.resume(); // Drain the stream
-                reject(
-                  new ErrorHandler(
-                    ErrorCodeEnums.BAD_REQUEST,
-                    'Invalid file type! Only video files are supported.',
-                  ),
-                );
-                return;
-              }
-
               // Handle file stream errors
               fileStream.on('error', async (error) => {
                 reject(

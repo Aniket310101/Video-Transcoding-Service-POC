@@ -157,7 +157,6 @@ export default class DocumentManagementService
                 await this.queueProvider.publishMessage(
                   JSON.stringify({
                     ...updatedDocument,
-                    id: document.id,
                   }),
                   rabbitMQConfig.routingKeys.transcode,
                 );

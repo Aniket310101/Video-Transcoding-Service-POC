@@ -7,6 +7,7 @@ import { IDocumentManagementService } from '../transcoding.interfaces';
 import { TranscodingTypes } from '../transcoding.types';
 import { inject } from 'inversify';
 import { Readable } from 'stream';
+import { ProcessingStatusEnums } from '../../../common/enums/processing-status.enums';
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024 * 1024; // 2GB
 
@@ -26,6 +27,7 @@ export default class TranscodingController {
       );
     }
     const document = await this.transcodingService.uploadFile(req);
+    document.status = ProcessingStatusEnums.CANCELLED;
     res.status(200).json(document);
   }
 

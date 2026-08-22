@@ -84,8 +84,8 @@ export default class VideoTranscodingService
             msg.content.toString(),
           );
           try {
-            await this.processVideo(documentMetadata);
             this.queueProvider.ack(msg);
+            await this.processVideo(documentMetadata);
           } catch (error: any) {
             console.error('Error processing message!');
             const isRetried = await this.queueProvider.initiateMessageRetry(
@@ -132,7 +132,11 @@ export default class VideoTranscodingService
       await this.downloadVideo(sourceUrl, inputPath);
 
       // 3. Generate HLS streams
-      await this.generateHLSStreams(inputPath, hlsOutputDir);
+      await this.generateHLSStreams(
+        inputPath,
+        hlsOutputDir,
+        document.fileName,
+      );
 
       // 4. Upload HLS files to S3
       const hlsUploadedFiles = await this.uploadHLSFiles(hlsOutputDir, docId);
@@ -181,6 +185,7 @@ export default class VideoTranscodingService
   private async generateHLSStreams(
     originalVideoPath: string,
     outputPath: string,
+    originalFileName: string,
   ): Promise<void> {
     try {
       // Create an array to store all transcoding promises
@@ -196,6 +201,7 @@ export default class VideoTranscodingService
           console.log(`Transcoding ${resolution} @ ${bitrate}...`);
 
           const command = `ffmpeg -i "${originalVideoPath}" \
+          -metadata title="${originalFileName}" \
           -vf "scale=${width}:${height},format=yuv420p" \
           -c:v libx264 -b:v ${bitrate} -maxrate ${maxrate} -bufsize ${bufsize} \
           -preset fast -profile:v main \

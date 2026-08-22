@@ -9,6 +9,7 @@ export default class DocumentModel {
   size?: number;
   mimeType?: string;
   errorInfo?: string;
+  metadata?: any;
   createdAt?: Date;
   updatedAt?: Date;
 
@@ -21,6 +22,7 @@ export default class DocumentModel {
     this.size = data.size;
     this.mimeType = data.mimeType;
     this.errorInfo = data.errorInfo;
+    this.metadata = data;
     this.createdAt = data.createdAt;
     this.updatedAt = data.updatedAt;
   }

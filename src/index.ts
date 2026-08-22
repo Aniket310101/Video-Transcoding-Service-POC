@@ -8,10 +8,12 @@ import GlobalContainer from './container';
 import expressStatusMonitor from 'express-status-monitor';
 import { IVideoTranscodingService } from './modules/transcoding/transcoding.interfaces';
 import { TranscodingTypes } from './modules/transcoding/transcoding.types';
+import { s3Client } from './common/config/s3.config';
 
 async function bootstrap() {
   dotenv.config();
-  
+  console.log(process.env);
+
   // Initialize container
   GlobalContainer.initializeContainers();
   

@@ -4,4 +4,5 @@ export enum ProcessingStatusEnums {
   COMPLETED = 'COMPLETED',
   RETRYING = 'RETRYING',
   FAILED = 'FAILED',
+  CANCELLED = 'CANCELLED',
 }

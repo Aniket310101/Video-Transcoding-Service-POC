@@ -17,7 +17,7 @@ export default class TranscodingBootstrapper {
 
   private static registerDependencies(container: Container) {
     container
-      .bind<IDocumentManagementService>(TranscodingTypes.TranscodingService)
+      .bind<IDocumentManagementService>(TranscodingTypes.TranscodingServiceToken)
       .to(DocumentManagementService);
     container
       .bind<IDocumentManagementRepository>(

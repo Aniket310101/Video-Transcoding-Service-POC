@@ -262,8 +262,5 @@ export default class VideoTranscodingService
       rmSync(directoryPath, { recursive: true, force: true });
     }
   }
-
-  public async stopProcessing(): Promise<void> {
-    this.isConsuming = false;
-  }
 }
+
